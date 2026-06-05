@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact LENGO</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f5f5f5;
+}
+
+.header{
+    background:#0b1c1c;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.header h2{
+    color:#00ff66;
+    margin:0;
+}
+
+/* NAVBAR */
+.navbar{
+    background:black;
+    text-align:center;
+    padding:10px;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    margin:10px;
+    font-weight:bold;
+}
+
+.navbar a:hover{
+    color:#00ff66;
+}
+
+/* HOME BUTTON (NEW PROFESSIONAL STYLE) */
+.home-btn{
+    display:inline-block;
+    background:linear-gradient(135deg, #006400, #00aa55);
+    color:white;
+    padding:10px 18px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+    box-shadow:0 3px 8px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.home-btn:hover{
+    transform:scale(1.05);
+    background:linear-gradient(135deg, #004d00, #008f44);
+}
+
+.container{
+    padding:20px;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    margin-bottom:15px;
+    border-radius:10px;
+    box-shadow:0 0 5px rgba(0,0,0,0.2);
+}
+
+.box h3{
+    color:#006400;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    box-sizing:border-box;
+}
+
+button{
+    background:#006400;
+    color:white;
+    border:none;
+    padding:12px;
+    width:100%;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#004d00;
+}
+
+.whatsapp-btn{
+    background:#25D366;
+}
+
+.footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>LENGO MAKING STATIONERY</h2>
+
+<p>Contact & Customer Support</p>
+
+</div>
+
+<div class="navbar">
+
+<!-- ONLY HOME LEFT -->
+<a href="index.html" class="home-btn">🏠 HOME</a>
+
+</div>
+
+<div class="container">
+
+<div class="box">
+
+<h3>Contact Information</h3>
+
+<p><b>Email:</b> georgefidel001@gmail.com</p>
+
+<p><b>WhatsApp:</b> 0111935592</p>
+
+<p><b>Location:</b> University of Nairobi, Main Campus</p>
+
+</div>
+
+<div class="box">
+
+<h3>Send a Complaint</h3>
+
+<input type="text" id="name" placeholder="Enter Your Name">
+
+<input type="text" id="phone" placeholder="Enter Your Phone Number">
+
+<textarea id="message" rows="6" placeholder="Write your complaint or feedback here"></textarea>
+
+<button onclick="sendComplaint()">
+
+📨 Submit Complaint
+
+</button>
+
+</div>
+
+<div class="box">
+
+<h3>WhatsApp Support</h3>
+
+<p>Need a faster response? Contact us directly through WhatsApp.</p>
+
+<button class="whatsapp-btn" onclick="openWhatsApp()">
+💬 Chat on WhatsApp
+</button>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<p>Email: georgefidel001@gmail.com</p>
+
+<p>WhatsApp: 0111935592</p>
+
+<p>Location: UoN Nairobi Main Campus</p>
+
+</div>
+
+<script>
+
+function openWhatsApp(){
+
+    const phone = "254111935592";
+
+    const url = `https://wa.me/${phone}`;
+
+    window.open(url, "_blank");
+}
+
+function sendComplaint(){
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const message = document.getElementById("message").value;
+
+    if(!name || !phone || !message){
+        alert("Please fill all fields.");
+        return;
+    }
+
+    const whatsappMessage =
+`Complaint From:
+${name}
+
+Phone:
+${phone}
+
+Message:
+${message}`;
+
+    const url =
+`https://wa.me/254111935592?text=${encodeURIComponent(whatsappMessage)}`;
+
+    window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
